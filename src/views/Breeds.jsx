@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react"
 
 import { Header } from "../components/Header"
+import { BreedsForm } from "../components/BreedsForm"
 
 const Breeds = () => {
+    
     const [breeds, setBreeds] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
@@ -18,6 +20,16 @@ const Breeds = () => {
 
                 const data = await response.json()
                 setBreeds(data.data)
+
+                const breedsWithPhoto = data.data.map((breed) => {
+                    const images = breed.attributes.images || []
+                    const randomIndex = Math.floor(Math.random() * images.length)
+                    return {
+                        ...breed,
+                        randomThumb: images[randomIndex]?.thumb || ""
+                    }
+                })
+                setBreeds(breedsWithPhoto)
             } catch (err) {
                 setError(err.message)
             } finally {
@@ -31,25 +43,29 @@ const Breeds = () => {
     if (loading) return <p>Loading...</p>
     if (error) return <p>Error: {error}</p>
 
+
     return <>
         <Header />
         <h1>Breeds catalogue</h1>
         <p>Browse our catalogue and learn about dog breeds.</p>
+
+        <section>
+            <h2>Edit Breed</h2>
+            <BreedsForm />
+        </section>
         {
             breeds.map((breed) => <section key={breed.id}>
                 <h2>{breed.attributes.name}</h2>
                 <h3>Description</h3>
                 <p>{breed.attributes.description}</p>
                 <figure>
-                    {/* {breed.attributes.images.map((image) => <img key={image.id} src={image.thumb} alt={breed.attributes.name} width="100px"/>)} */}
                     <img
-                        src={
-                            breed.attributes.images[
-                                Math.floor(Math.random() * breed.attributes.images.length)
-                            ].thumb
-                        }
+                        src={breed.randomThumb}
                         alt={breed.attributes.name}
-                    />                        </figure>
+                    />
+                </figure>
+                <button>Edit</button>
+                <button>Delete</button>
             </section>)
         }
     </>
