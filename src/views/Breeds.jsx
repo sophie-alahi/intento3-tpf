@@ -1,13 +1,23 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 
 import { Header } from "../components/Header"
-import { BreedsForm } from "../components/BreedsForm"
+// import { BreedsForm } from "../components/BreedsForm"
 
 const Breeds = () => {
-    
+
     const [breeds, setBreeds] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
+    const [imageUrl, setImageUrl] = useState("")
+    const dialogRef = useRef(null)
+
+    const [breedName, setBreedName] = useState("")
+    const [breedDesc, setBreedDesc] = useState("")
+    const [breedToEdit, setBreedToEdit] = useState(null)
+    const [search, setSearch] = useState("")
+
+
+
 
     useEffect(() => {
         const fetchBreeds = async () => {
@@ -43,29 +53,113 @@ const Breeds = () => {
     if (loading) return <p>Loading...</p>
     if (error) return <p>Error: {error}</p>
 
+    /////////
+
+    const handleFileChange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            setImageUrl(URL.createObjectURL(file));
+            dialogRef.current?.showModal();
+        }
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault()
+
+        if (!breedToEdit) {
+            const newBreed = {
+                id: crypto.randomUUID(),
+                attributes: { name: breedName, description: breedDesc },
+                randomThumb: imageUrl || ""
+            }
+
+            setBreeds([newBreed, ...breeds])
+        } else {
+            const updatedBreed = {
+                ...breedToEdit,
+                attributes: {
+                    ...breedToEdit.attributes,
+                    name: breedName,
+                    description: breedDesc
+                },
+                randomThumb: imageUrl || breedToEdit.randomThumb
+            }
+
+            setBreeds(breeds.map(breed => breed.id === breedToEdit.id ? updatedBreed : breed))
+        }
+        
+        setBreedName("")
+        setBreedDesc("")
+        setImageUrl("")
+        setBreedToEdit(null)
+    }
+
+
+
+
+    const handleDelete = (id) => {
+        setBreeds(breeds.filter((breed) => breed.id !== id))
+    }
+
+    const handleEdit = (breed) => {
+        setBreedToEdit(breed)
+        setBreedName(breed.attributes.name)
+        setBreedDesc(breed.attributes.description)
+        setImageUrl(breed.randomThumb || "")
+    }
+
+    const filteredBreeds = breeds.filter((breed) => breed.attributes.name.toLowerCase().includes(search.toLowerCase()))
 
     return <>
         <Header />
         <h1>Breeds catalogue</h1>
         <p>Browse our catalogue and learn about dog breeds.</p>
+        <p>Total Breeds: {filteredBreeds.length}</p>
+
+        <input
+            type="text"
+            placeholder="Search breeds..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+        />
+
 
         <section>
-            <h2>Edit Breed</h2>
-            <BreedsForm />
+            <h2>{breedToEdit ? "Edit Breed" : "Add Breed"}</h2>
+
+            <form onSubmit={handleSubmit}>
+                <label>Breed's name</label>
+                <input type="text" value={breedName} onChange={(e) => setBreedName(e.target.value)} required />
+                <label>Breed's description</label>
+                <textarea value={breedDesc} onChange={(e) => setBreedDesc(e.target.value)} required></textarea>
+
+                <label className="upload-btn">
+                    Add photos
+                    <input type="file" accept="image/*" onChange={handleFileChange} hidden />
+                </label>
+
+                <dialog ref={dialogRef}>
+                    {imageUrl && <img src={imageUrl} alt="Uploaded preview" />}
+                    <p>Photo added!</p>
+                    <button type="button" onClick={() => dialogRef.current?.close()}>Close</button>
+                </dialog>
+
+                <button>{breedToEdit ? "Edit" : "Add"}</button>
+            </form>
+
         </section>
         {
-            breeds.map((breed) => <section key={breed.id}>
+            filteredBreeds.map((breed) => <section key={breed.id}>
                 <h2>{breed.attributes.name}</h2>
                 <h3>Description</h3>
                 <p>{breed.attributes.description}</p>
-                <figure>
-                    <img
-                        src={breed.randomThumb}
-                        alt={breed.attributes.name}
-                    />
-                </figure>
-                <button>Edit</button>
-                <button>Delete</button>
+                {breed.randomThumb && (
+                    <figure>
+                        <img src={breed.randomThumb} alt={breed.attributes.name} />
+                    </figure>
+                )}
+                <button onClick={() => handleEdit(breed)}>Edit</button>
+                <button onClick={() => handleDelete(breed.id)}>Delete</button>
             </section>)
         }
     </>
