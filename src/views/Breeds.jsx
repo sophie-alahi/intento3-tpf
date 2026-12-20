@@ -16,24 +16,29 @@ const Breeds = () => {
     const [breedToEdit, setBreedToEdit] = useState(null)
     const [search, setSearch] = useState("")
 
+    const [pageNumber, setPageNumber] = useState(1)
+    const [lastPage, setLastPage] = useState(1)
+
+
 
 
 
     useEffect(() => {
         const fetchBreeds = async () => {
             try {
-                const response = await fetch("https://dogapi.dog/api/v2/breeds")
+                const response = await fetch(`https://dogapi.dog/api/v2/breeds?page[number]=` + pageNumber + `&page[size]=48`)
 
                 if (!response.ok) {
                     throw new Error(`HTTP error! Status: ${response.status}`)
                 }
 
                 const data = await response.json()
+                setLastPage(data.meta?.pagination?.last || 1)
                 setBreeds(data.data)
 
                 const breedsWithPhoto = data.data.map((breed) => {
                     const images = breed.attributes.images || []
-                    const randomIndex = Math.floor(Math.random() * images.length)
+                    const randomIndex = Math.floor(Math.random() * (images.length - 1))
                     return {
                         ...breed,
                         randomThumb: images[randomIndex]?.thumb || ""
@@ -48,10 +53,16 @@ const Breeds = () => {
         }
 
         fetchBreeds()
-    }, [])
+    }, [pageNumber])
 
     if (loading) return <p>Loading...</p>
     if (error) return <p>Error: {error}</p>
+
+    /////////
+
+    const changePageNumberUp = () => {
+        setPageNumber((prevPage) => prevPage + 1);
+    };
 
     /////////
 
@@ -87,7 +98,7 @@ const Breeds = () => {
 
             setBreeds(breeds.map(breed => breed.id === breedToEdit.id ? updatedBreed : breed))
         }
-        
+
         setBreedName("")
         setBreedDesc("")
         setImageUrl("")
@@ -116,12 +127,7 @@ const Breeds = () => {
         <p>Browse our catalogue and learn about dog breeds.</p>
         <p>Total Breeds: {filteredBreeds.length}</p>
 
-        <input
-            type="text"
-            placeholder="Search breeds..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-        />
+
 
 
         <section>
@@ -148,6 +154,37 @@ const Breeds = () => {
             </form>
 
         </section>
+        <section className="pageChangeBtns">
+            <button
+                onClick={() => setPageNumber((p) => Math.max(1, p - 1))}
+                disabled={pageNumber === 1}
+            >
+                Previous page
+            </button>
+
+            <span>{pageNumber === 6 ? `Page ${pageNumber} of 6` : `Page ${pageNumber} of ${lastPage}`} </span>
+
+
+
+
+            <button
+                onClick={changePageNumberUp}
+                disabled={pageNumber >= lastPage}
+            >
+                Next page
+            </button>
+
+
+        </section>
+
+        <section className="search">
+            <input
+                type="text"
+                placeholder={`Search breeds on page ${pageNumber}`}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+            />
+        </section>
         {
             filteredBreeds.map((breed) => <section key={breed.id}>
                 <h2>{breed.attributes.name}</h2>
@@ -160,6 +197,8 @@ const Breeds = () => {
                 )}
                 <button onClick={() => handleEdit(breed)}>Edit</button>
                 <button onClick={() => handleDelete(breed.id)}>Delete</button>
+
+
             </section>)
         }
     </>
