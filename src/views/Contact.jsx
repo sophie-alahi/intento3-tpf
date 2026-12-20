@@ -5,6 +5,7 @@ const Contact = () => {
     return <>
         <Header />
         <h1>Contact us</h1>
+        <p>Have a question about a breed, found a detail we should update, or want to suggest a dog breed to add to the catalogue? Send us a message using the form below and we will get back to you soon.</p>
         <form action="https://www.formbackend.com/f/d7c79f3b7207ebae" method="POST" >
             <div>
                 <label htmlFor="name">Name</label>
