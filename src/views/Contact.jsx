@@ -1,4 +1,5 @@
 import { Header } from "../components/Header"
+import { ToTheTop } from "../components/ToTheTop"
 
 const Contact = () => {
     return <>
@@ -31,6 +32,9 @@ const Contact = () => {
                 <button>Reset</button>
             </div>
         </form>
+
+                <ToTheTop />
+
     </>
 }
 

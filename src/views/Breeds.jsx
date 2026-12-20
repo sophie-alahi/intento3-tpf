@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react"
 
 import { Header } from "../components/Header"
+import { href } from "react-router-dom"
+import { ToTheTop } from "../components/ToTheTop"
 // import { BreedsForm } from "../components/BreedsForm"
 
 const Breeds = () => {
@@ -124,12 +126,7 @@ const Breeds = () => {
     return <>
         <Header />
         <h1>Breeds catalogue</h1>
-        <p>Browse our catalogue and learn about dog breeds.</p>
-        <p>Total Breeds: {filteredBreeds.length}</p>
-
-
-
-
+        
         <section>
             <h2>{breedToEdit ? "Edit Breed" : "Add Breed"}</h2>
 
@@ -154,6 +151,15 @@ const Breeds = () => {
             </form>
 
         </section>
+        <p>Browse our catalogue and learn about dog breeds.</p>
+        <p>Total Breeds: {filteredBreeds.length}</p>
+
+
+            <ToTheTop />
+
+
+
+
         <section className="pageChangeBtns">
             <button
                 onClick={() => setPageNumber((p) => Math.max(1, p - 1))}
@@ -201,6 +207,29 @@ const Breeds = () => {
 
             </section>)
         }
+
+        <section className="pageChangeBtns">
+            <button
+                onClick={() => setPageNumber((p) => Math.max(1, p - 1))}
+                disabled={pageNumber === 1}
+            >
+                Previous page
+            </button>
+
+            <span>{pageNumber === 6 ? `Page ${pageNumber} of 6` : `Page ${pageNumber} of ${lastPage}`} </span>
+
+
+
+
+            <button
+                onClick={changePageNumberUp}
+                disabled={pageNumber >= lastPage}
+            >
+                Next page
+            </button>
+
+
+        </section>
     </>
 }
 
