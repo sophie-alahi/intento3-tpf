@@ -1,9 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Love+Ya+Like+A+Sister&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
+:root {
+    --purple-medium: #4E2161;
+    --brown-medium: #774E26;
+    --brown-dark: #201509;
+    --teal-light: #9BBFAB;
+    --teal-medium: #224b34;
+    --beige-light: #EBF0C2;
+    --white: #ececec;
+}
+
 body {
     font-family: "Montserrat", sans-serif;
     font-weight: 500;
     font-style: normal;
+    background-color: var(--white);
 }
 
 h1, h2, h3 {
@@ -11,3 +22,24 @@ h1, h2, h3 {
     font-weight: 900;
     font-style: normal;
 }
+
+h1 {
+    color: var(--purple-medium);
+}
+
+h2{
+    color: var(--teal-medium);
+}
+
+h3 {
+    color: var(--brown-medium)
+}
+
+p {
+    color: var(--brown-dark);
+}
+
+.logo {
+    font-style: italic;
+}
+
