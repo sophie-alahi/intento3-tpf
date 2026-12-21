@@ -1,0 +1,79 @@
+:root {
+    --purple-medium: #4E2161;
+    --purple-dark: #381746;
+    --purple-light: #d275fa;
+
+    --teal-medium: #224b34;
+    --teal-dark: #163323;
+    --teal-light: #92f7c0;
+
+    --brown-medium: #774E26;
+    --brown-dark: #201509;
+
+    --beige-light: #EBF0C2;
+    --white: #ececec;
+}
+
+header {
+    background-color: var(--purple-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 54px;
+    margin-bottom: 18px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 24px;
+}
+
+ul {
+    display: flex;
+    list-style: none;
+}
+
+li {
+    margin: 0 16px;
+}
+
+li:hover {
+    transform: scale(1.1);
+    transition: all, ease, .2s;
+
+}
+
+a {
+    color: var(--white);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--purple-light);
+}
+
+.full-logo {
+    display: flex;
+    align-items: center;
+    font-family: "Love Ya Like A Sister";
+    font-weight: 400;
+}
+
+.full-logo:hover {
+    transform: scale(1.1);
+    transition: all, ease, .2s;
+    cursor: pointer;
+
+}
+
+.logo-emoji {
+    font-size: 30px;
+}
+
+
+.logo-text {
+    font-size: 24px;
+}

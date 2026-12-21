@@ -1,13 +1,54 @@
 @import url('https://fonts.googleapis.com/css2?family=Love+Ya+Like+A+Sister&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
 :root {
-    --purple-medium: #4E2161;
+    /* --purple-medium: #4E2161;
     --brown-medium: #774E26;
     --brown-dark: #201509;
     --teal-light: #9BBFAB;
     --teal-medium: #224b34;
     --beige-light: #EBF0C2;
+    --white: #ececec; */
+
+    --purple-medium: #4E2161;
+    --purple-dark: #381746;
+
+    --teal-medium: #224b34;
+    --teal-dark: #163323;
+    --teal-light: #9BBFAB;
+
+    --brown-medium: #774E26;
+    --brown-dark: #201509;
+
+    --beige-light: #EBF0C2;
     --white: #ececec;
+
+    /* • --white (#ececec):
+	• Main body page background
+	• Text color on dark buttons, <header>, and <footer>
+• --brown-dark (#201509):
+	• Main body text, paragraphs (<p>), and card titles (<h2>)
+	• <footer> background
+• --brown-medium (#774E26):
+	• Subheadings (<h3>), labels (<label>), and subtle input borders
+	• Delete or Reset buttons
+• --purple-medium (#4E2161) & --purple-dark:` / navbar background
+	• Main <h1> page headings
+	• Primary buttons (Submit, Add / Edit Breed) — use --purple-dark on :hover
+• --teal-medium (#224b34) & --teal-dark:
+	• Secondary buttons (Next page, Previous page, Add photos, Edit) — use --teal-dark on :hover
+• --teal-light (#9BBFAB):
+	• Input focus outlines (:focus)
+	• Active page badges or search bar borders
+• --beige-light (#EBF0C2):
+	• Breed cards, <form> containers, and <dialog> popup backgrounds
+	• Breed stat boxes (.breed-caract-card)
+ */
 }
 
 body {
@@ -17,7 +58,9 @@ body {
     background-color: var(--white);
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     font-family: "Love Ya Like A Sister", cursive;
     font-weight: 900;
     font-style: normal;
@@ -27,12 +70,12 @@ h1 {
     color: var(--purple-medium);
 }
 
-h2{
-    color: var(--teal-medium);
+h2 {
+    color: var(--brown-medium);
 }
 
 h3 {
-    color: var(--brown-medium)
+    color: var(--teal-medium)
 }
 
 p {
@@ -42,4 +85,10 @@ p {
 .logo {
     font-style: italic;
 }
+
+a {
+    font-weight: 600;
+}
+
+
 
