@@ -5,7 +5,7 @@ const Home = () => {
     return <>
         <Header />
         <h1>Welcome to <span className="logo">Fetch!</span></h1>
-        <h2>Discover Your Next Best Friend: Explore 100+ Dog Breeds</h2>
+        <h2>Discover Your Next Best Friend: Explore 280+ Dog Breeds</h2>
         <p>Browse our complete catalogue of dog breeds from around the world. Learn about their personalities, history, and traits—or add your own favorite breeds to the collection.</p>
 
         <a href="/breeds">Explore Breeds</a>

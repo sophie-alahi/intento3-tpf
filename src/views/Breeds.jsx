@@ -14,6 +14,16 @@ const Breeds = () => {
     const [breedName, setBreedName] = useState("")
     const [breedDesc, setBreedDesc] = useState("")
     const [breedToEdit, setBreedToEdit] = useState(null)
+
+    const [minHeight, setMinHeight] = useState("0")
+    const [maxHeight, setMaxHeight] = useState("0")
+    const [minWeight, setMinWeight] = useState("0")
+    const [maxWeight, setMaxWeight] = useState("0")
+    const [minLife, setMinLife] = useState("0")
+    const [maxLife, setMaxLife] = useState("0")
+    const [exerciseMinutes, setExerciseMinutes] = useState("0")
+
+
     const [search, setSearch] = useState("")
 
     const [pageNumber, setPageNumber] = useState(1)
@@ -77,10 +87,24 @@ const Breeds = () => {
     const handleSubmit = (e) => {
         e.preventDefault()
 
+        const formattedAttributes = {
+            name: breedName,
+            description: breedDesc,
+            female_height: { min: Number(minHeight), max: Number(maxHeight) },
+            male_height: { min: Number(minHeight), max: Number(maxHeight) },
+            female_weight: { min: Number(minWeight), max: Number(maxWeight) },
+            male_weight: { min: Number(minWeight), max: Number(maxWeight) },
+            life: { min: Number(minLife), max: Number(maxLife) },
+            traits: {
+                ...(breedToEdit?.attributes?.traits || {}),
+                exercise_minutes: Number(exerciseMinutes),
+            },
+        }
+
         if (!breedToEdit) {
             const newBreed = {
                 id: crypto.randomUUID(),
-                attributes: { name: breedName, description: breedDesc },
+                attributes: formattedAttributes,
                 randomThumb: imageUrl || ""
             }
 
@@ -90,8 +114,7 @@ const Breeds = () => {
                 ...breedToEdit,
                 attributes: {
                     ...breedToEdit.attributes,
-                    name: breedName,
-                    description: breedDesc
+                    ...formattedAttributes,
                 },
                 randomThumb: imageUrl || breedToEdit.randomThumb
             }
@@ -102,6 +125,13 @@ const Breeds = () => {
         setBreedName("")
         setBreedDesc("")
         setImageUrl("")
+        setMinHeight(0)
+        setMaxHeight(0)
+        setMinWeight(0)
+        setMaxWeight(0)
+        setMinLife(0)
+        setMaxLife(0)
+        setExerciseMinutes(0)
         setBreedToEdit(null)
     }
 
@@ -117,6 +147,14 @@ const Breeds = () => {
         setBreedName(breed.attributes.name)
         setBreedDesc(breed.attributes.description)
         setImageUrl(breed.randomThumb || "")
+        setMinHeight(breed.attributes.female_height?.min ?? 0)
+        setMaxHeight(breed.attributes.male_height?.max ?? 0)
+        setMinWeight(breed.attributes.female_weight?.min ?? 0)
+        setMaxWeight(breed.attributes.male_weight?.max ?? 0)
+        setMinLife(breed.attributes.life?.min ?? 0)
+        setMaxLife(breed.attributes.life?.max ?? 0)
+        setExerciseMinutes(breed.attributes.traits?.exercise_minutes ?? 0)
+
     }
 
     const filteredBreeds = breeds.filter((breed) => breed.attributes.name.toLowerCase().includes(search.toLowerCase()))
@@ -124,7 +162,7 @@ const Breeds = () => {
     return <>
         <Header />
         <h1>Breeds catalogue</h1>
-        
+
         <section>
             <h2>{breedToEdit ? "Edit Breed" : "Add Breed"}</h2>
 
@@ -145,6 +183,35 @@ const Breeds = () => {
                     <button type="button" onClick={() => dialogRef.current?.close()}>Close</button>
                 </dialog>
 
+                <fieldset>
+                    <div>
+                        <h3>Height</h3>
+                        <label>Min height</label>
+                        <input type="number" value={minHeight} onChange={(e) => setMinHeight(e.target.value)} />
+                        <label>Max height</label>
+                        <input type="number" value={maxHeight} onChange={(e) => setMaxHeight(e.target.value)} />
+                    </div>
+                    <div>
+                        <h3>Weight</h3>
+                        <label>Min weight</label>
+                        <input type="number" value={minWeight} onChange={(e) => setMinWeight(e.target.value)} />
+                        <label>Max weight</label>
+                        <input type="number" value={maxWeight} onChange={(e) => setMaxWeight(e.target.value)} />
+                    </div>
+                    <div>
+                        <h3>Life span</h3>
+                        <label>Min life span</label>
+                        <input type="number" value={minLife} onChange={(e) => setMinLife(e.target.value)} />
+                        <label>Max life span</label>
+                        <input type="number" value={maxLife} onChange={(e) => setMaxLife(e.target.value)} />
+                    </div>
+                    <div>
+                        <h3>Exercise</h3>
+                        <label>Minutes</label>
+                        <input type="number" value={exerciseMinutes} onChange={(e) => setExerciseMinutes(e.target.value)} />
+                    </div>
+                </fieldset>
+
                 <button>{breedToEdit ? "Edit" : "Add"}</button>
             </form>
 
@@ -153,7 +220,7 @@ const Breeds = () => {
         <p>Total Breeds: {filteredBreeds.length}</p>
 
 
-            <ToTheTop />
+        <ToTheTop />
 
 
 
@@ -188,6 +255,8 @@ const Breeds = () => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
             />
+
+            <p>{filteredBreeds.length === 1 ? `${filteredBreeds.length} breed found` : search && `${filteredBreeds.length} breeds found`}</p>
         </section>
         {
             filteredBreeds.map((breed) => <section key={breed.id}>
@@ -199,8 +268,28 @@ const Breeds = () => {
                         <img src={breed.randomThumb} alt={breed.attributes.name} />
                     </figure>
                 )}
-                <button onClick={() => handleEdit(breed)}>Edit</button>
-                <button onClick={() => handleDelete(breed.id)}>Delete</button>
+                <div className="breed-caract-card">
+                    <h3>Height</h3>
+                    {`${breed.attributes.female_height.min} - ${breed.attributes.female_height.max} cm`}
+                </div>
+                <div className="breed-caract-card">
+                    <h3>Weight</h3>
+                    {`${breed.attributes.female_weight.min} - ${breed.attributes.male_weight.max} kg`}
+                </div>
+                <div className="breed-caract-card">
+                    <h3>Life span</h3>
+                    {`${breed.attributes.life.min} - ${breed.attributes.life.max} years`}
+                </div>
+                <div className="breed-caract-card">
+                    <h3>Exercise</h3>
+                    {`${breed.attributes.traits.exercise_minutes} minutes`}
+                </div>
+
+
+                <div className="edit-and-delete-btns">
+                    <button onClick={() => handleEdit(breed)}>Edit</button>
+                    <button onClick={() => handleDelete(breed.id)}>Delete</button>
+                </div>
 
 
             </section>)
