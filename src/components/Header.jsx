@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 const Header = () => {
     return <header>
         <nav>
-            <a className="full-logo">
+            <a className="full-logo" href="/">
                 <span className="logo-emoji">🐶</span>
                 <span className="logo-text">Fetch!</span>
             </a>

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react"
 
 import { Header } from "../components/Header"
 import { ToTheTop } from "../components/ToTheTop"
+import { Footer } from "../components/Footer"
 
 const Breeds = () => {
 
@@ -319,6 +320,9 @@ const Breeds = () => {
 
 
         </section>
+
+        <Footer />
+
     </>
 }
 

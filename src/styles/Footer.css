@@ -1,0 +1,109 @@
+footer {
+    background-color: var(--purple-dark);
+    display: grid;
+    grid-template:
+        "brand-column quick-links-column data-n-resources-column" minmax(220px, auto) 
+        "bottom-bar   bottom-bar         bottom-bar" 38px
+        / 2fr 1fr 1fr;
+    gap: 1.5rem;
+    padding-top: 2rem;
+}
+
+footer h2 {
+    color: var(--teal-light);
+}
+
+footer p {
+    color: var(--white);
+}
+
+footer a {
+    color: var(--white);
+}
+
+.footer-cta {
+    margin: 8px 0;
+    display: flex;
+    justify-content: start;
+}
+
+/* columns */
+
+.brand-column {
+    grid-area: brand-column;
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+footer .full-logo {
+    width: fit-content;
+    transform: scale(2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    margin-bottom: 3rem;
+    text-decoration: none;
+}
+footer .full-logo:hover {
+    transform: scale(2.5);
+    transition: all ease .2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--purple-light);
+}
+
+
+.quick-links-column {
+    grid-area: quick-links-column;
+    padding: 2rem 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.quick-links-column ul {
+    padding-left: 1rem;
+    text-underline-offset: 3px;
+    display: flex;
+    flex-direction: column;;
+    gap: .5rem;
+    list-style-position: outside;
+}
+
+.quick-links-column ul li {
+    background-image: url("../assets/fetch-liststyle-paw.png");
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size:auto;
+    padding-left: 24px;
+    display: flex;
+    align-items: center;
+}
+
+.quick-links-column ul li a:hover {
+    color: var(--purple-light);
+}
+
+
+.data-n-resources-column {
+    grid-area: data-n-resources-column;
+    padding: 2rem 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.bottom-bar {
+    background-color: var(--brown-dark);
+    grid-area: bottom-bar;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}

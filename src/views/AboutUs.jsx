@@ -1,3 +1,4 @@
+import { Footer } from "../components/Footer"
 import { Header } from "../components/Header"
 import { ToTheTop } from "../components/ToTheTop"
 const AboutUs = () => {
@@ -30,6 +31,7 @@ const AboutUs = () => {
 
         </main>
         <ToTheTop />
+        <Footer />
     </>
 }
 
