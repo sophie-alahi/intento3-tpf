@@ -169,27 +169,29 @@ const Breeds = () => {
             <h1>Breeds catalogue</h1>
 
             {
-                user && <section>
-                    <h2>{breedToEdit ? "Edit Breed" : "Add Breed"}</h2>
+                user && <section className="edit-or-add-breed">
+                    <h2>{breedToEdit ? ` You can edit the breed here.` : `You can add your breed here.`}</h2>
 
                     <form onSubmit={handleSubmit}>
-                        <label>Breed's name</label>
-                        <input type="text" value={breedName} onChange={(e) => setBreedName(e.target.value)} required />
-                        <label>Breed's description</label>
-                        <textarea value={breedDesc} onChange={(e) => setBreedDesc(e.target.value)} required></textarea>
+                        <fieldset className="main-form">
+                            <label>Breed's name</label>
+                            <input type="text" value={breedName} onChange={(e) => setBreedName(e.target.value)} required />
+                            <label>Breed's description</label>
+                            <textarea value={breedDesc} onChange={(e) => setBreedDesc(e.target.value)} required></textarea>
 
-                        <label className="upload-btn">
-                            Add photos
-                            <input type="file" accept="image/*" onChange={handleFileChange} hidden />
-                        </label>
+                            <label className="upload-btn btn-primary">
+                                Add photos
+                                <input type="file" accept="image/*" onChange={handleFileChange} hidden />
+                            </label>
 
-                        <dialog ref={dialogRef}>
-                            {imageUrl && <img src={imageUrl} alt="Uploaded preview" />}
-                            <p>Photo added!</p>
-                            <button type="button" onClick={() => dialogRef.current?.close()}>Close</button>
-                        </dialog>
+                            <dialog ref={dialogRef}>
+                                {imageUrl && <img src={imageUrl} alt="Uploaded preview" />}
+                                <p>Photo added!</p>
+                                <button type="button" onClick={() => dialogRef.current?.close()}>Close</button>
+                            </dialog>
+                        </fieldset>
 
-                        <fieldset>
+                        <fieldset className="caract-form">
                             <div>
                                 <h3>Height</h3>
                                 <label>Min height</label>
@@ -218,7 +220,7 @@ const Breeds = () => {
                             </div>
                         </fieldset>
 
-                        <button>{breedToEdit ? "Edit" : "Add"}</button>
+                        <button className="btn-primary edit-or-add-btn">{breedToEdit ? "Edit breed" : "Add breed"}</button>
                     </form>
 
                 </section>
@@ -232,8 +234,9 @@ const Breeds = () => {
 
 
 
-        <section className="pageChangeBtns">
+        <section className="page-change-btns">
             <button
+                className="btn-secondary"
                 onClick={() => setPageNumber((p) => Math.max(1, p - 1))}
                 disabled={pageNumber === 1}
             >
@@ -246,6 +249,7 @@ const Breeds = () => {
 
 
             <button
+                className="btn-secondary"
                 onClick={changePageNumberUp}
                 disabled={pageNumber >= lastPage}
             >
@@ -265,45 +269,51 @@ const Breeds = () => {
 
             <p>{filteredBreeds.length === 1 ? `${filteredBreeds.length} breed found` : search && `${filteredBreeds.length} breeds found`}</p>
         </section>
-        {
-            filteredBreeds.map((breed) => <section key={breed.id}>
-                <h2>{breed.attributes.name}</h2>
-                <h3>Description</h3>
-                <p>{breed.attributes.description}</p>
-                {breed.randomThumb && (
-                    <figure>
-                        <img src={breed.randomThumb} alt={breed.attributes.name} />
-                    </figure>
-                )}
-                <div className="breed-caract-card">
-                    <h3>Height</h3>
-                    {`${breed.attributes.female_height.min} - ${breed.attributes.female_height.max} cm`}
-                </div>
-                <div className="breed-caract-card">
-                    <h3>Weight</h3>
-                    {`${breed.attributes.female_weight.min} - ${breed.attributes.male_weight.max} kg`}
-                </div>
-                <div className="breed-caract-card">
-                    <h3>Life span</h3>
-                    {`${breed.attributes.life.min} - ${breed.attributes.life.max} years`}
-                </div>
-                <div className="breed-caract-card">
-                    <h3>Exercise</h3>
-                    {`${breed.attributes.traits.exercise_minutes} minutes`}
-                </div>
+        <section className="breed-cards">
+            {
+                filteredBreeds.map((breed) => <article className="breed-card" key={breed.id}>
+                    <div className="breed-name-n-description">
+                        <h2>{breed.attributes.name}</h2>
+                        <h3>Description</h3>
+                        <p>{breed.attributes.description}</p>
+                    </div>
+                    {breed.randomThumb && (
+                        <figure>
+                            <img src={breed.randomThumb} alt={breed.attributes.name} />
+                        </figure>
+                    )}
+                    <div className="breed-caract-cards">
+                        <div className="breed-caract-card">
+                            <h3>Height</h3>
+                            {`${breed.attributes.female_height.min} - ${breed.attributes.female_height.max} cm`}
+                        </div>
+                        <div className="breed-caract-card">
+                            <h3>Weight</h3>
+                            {`${breed.attributes.female_weight.min} - ${breed.attributes.male_weight.max} kg`}
+                        </div>
+                        <div className="breed-caract-card">
+                            <h3>Life span</h3>
+                            {`${breed.attributes.life.min} - ${breed.attributes.life.max} years`}
+                        </div>
+                        <div className="breed-caract-card">
+                            <h3>Exercise</h3>
+                            {`${breed.attributes.traits.exercise_minutes} minutes`}
+                        </div>
+                    </div>
 
 
-                <div className="edit-and-delete-btns">
-                    <button onClick={() => handleEdit(breed)}>Edit</button>
-                    <button onClick={() => handleDelete(breed.id)}>Delete</button>
-                </div>
+                    <div className="edit-and-delete-btns">
+                        <button className="btn btn-primary" onClick={() => handleEdit(breed)}>Edit</button>
+                        <button className="btn btn-delete" onClick={() => handleDelete(breed.id)}>Delete</button>
+                    </div>
 
 
-            </section>)
-        }
-
-        <section className="pageChangeBtns">
+                </article>)
+            }
+        </section>
+        <section className="page-change-btns">
             <button
+                className="btn-secondary"
                 onClick={() => setPageNumber((p) => Math.max(1, p - 1))}
                 disabled={pageNumber === 1}
             >
@@ -316,6 +326,7 @@ const Breeds = () => {
 
 
             <button
+                className="btn-secondary"
                 onClick={changePageNumberUp}
                 disabled={pageNumber >= lastPage}
             >
