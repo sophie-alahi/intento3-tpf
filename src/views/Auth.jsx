@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
+import { ToTheTop } from "../components/ToTheTop";
 
 const Auth = () => {
     const { user, login, logout } = useAuth()
@@ -64,6 +65,7 @@ const Auth = () => {
                 </form>
             )}
         </main>
+        <ToTheTop />
         <Footer />
     </>
 
