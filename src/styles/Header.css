@@ -20,10 +20,9 @@ header {
     justify-content: center;
     align-items: center;
     height: 54px;
-    margin-bottom: 18px;
 }
 
-nav {
+header nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -31,27 +30,27 @@ nav {
     margin: 24px;
 }
 
-ul {
+header ul {
     display: flex;
     list-style: none;
 }
 
-li {
+header li {
     margin: 0 16px;
 }
 
-li:hover {
+header li:hover {
     transform: scale(1.1);
     transition: all, ease, .2s;
 
 }
 
-a {
-    color: var(--white);
+header a {
     text-decoration: none;
+    color: var(--white);
 }
 
-a:hover {
+header a:hover {
     color: var(--purple-light);
 }
 
@@ -60,6 +59,7 @@ a:hover {
     align-items: center;
     font-family: "Love Ya Like A Sister";
     font-weight: 400;
+    color: var(--white);
 }
 
 .full-logo:hover {

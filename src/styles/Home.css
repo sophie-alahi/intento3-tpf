@@ -1,0 +1,35 @@
+* {
+    margin: 0;
+}
+
+.hero-section {
+
+    /* background-color: var(--purple-dark);
+    background: var(--purple-dark);
+    background: radial-gradient(circle farthest-corner at center center, var(--purple-dark) 0%, var(--white) 100%); */
+
+    background-color: rgb(56, 23, 70);
+    background-image: url("https://t4.ftcdn.net/jpg/01/91/60/19/360_F_191601919_MWTmmwLxetfWEyeWrAH7EYq6eXQhQP3c.jpg");
+    background-blend-mode: multiply;
+
+
+
+    height: 100vh;
+    width: 100vw;
+
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-section .hero-div {
+    width: 50vw;
+    background-color: var(--white);
+    padding: 72px;
+    border-radius: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}

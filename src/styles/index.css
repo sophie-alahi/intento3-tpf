@@ -7,13 +7,6 @@
 }
 
 :root {
-    /* --purple-medium: #4E2161;
-    --brown-medium: #774E26;
-    --brown-dark: #201509;
-    --teal-light: #9BBFAB;
-    --teal-medium: #224b34;
-    --beige-light: #EBF0C2;
-    --white: #ececec; */
 
     --purple-medium: #4E2161;
     --purple-dark: #381746;
@@ -28,27 +21,6 @@
     --beige-light: #EBF0C2;
     --white: #ececec;
 
-    /* • --white (#ececec):
-	• Main body page background
-	• Text color on dark buttons, <header>, and <footer>
-• --brown-dark (#201509):
-	• Main body text, paragraphs (<p>), and card titles (<h2>)
-	• <footer> background
-• --brown-medium (#774E26):
-	• Subheadings (<h3>), labels (<label>), and subtle input borders
-	• Delete or Reset buttons
-• --purple-medium (#4E2161) & --purple-dark:` / navbar background
-	• Main <h1> page headings
-	• Primary buttons (Submit, Add / Edit Breed) — use --purple-dark on :hover
-• --teal-medium (#224b34) & --teal-dark:
-	• Secondary buttons (Next page, Previous page, Add photos, Edit) — use --teal-dark on :hover
-• --teal-light (#9BBFAB):
-	• Input focus outlines (:focus)
-	• Active page badges or search bar borders
-• --beige-light (#EBF0C2):
-	• Breed cards, <form> containers, and <dialog> popup backgrounds
-	• Breed stat boxes (.breed-caract-card)
- */
 }
 
 body {
@@ -56,8 +28,17 @@ body {
     font-weight: 500;
     font-style: normal;
     background-color: var(--white);
+    display: flex;
+    flex-direction: column ;
+
+    
 }
 
+.main-container {
+    margin: 0 64px;
+    display: flex;
+    flex-direction: column;
+}
 h1,
 h2,
 h3 {
@@ -71,7 +52,7 @@ h1 {
 }
 
 h2 {
-    color: var(--brown-medium);
+    color: var(--teal-dark);
 }
 
 h3 {
@@ -90,5 +71,36 @@ a {
     font-weight: 600;
 }
 
+.hero-btns {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 1rem;
+    text-decoration: none;
+    border-radius: 2rem;
+}
+
+.btn-primary {
+    background-color: var(--purple-dark);
+    color: var(--white);
+    border: 4px var(--purple-dark) solid;
+}
+.btn-primary:hover {
+    background-color: var(--white);
+    color: var(--purple-dark);
+}
+.btn-secondary {
+    background-color: var(--white);
+    color: var(--teal-medium);
+    border: 4px var(--teal-medium) solid;
+}
+.btn-secondary:hover {
+    background-color: var(--teal-medium);
+    color: var(--white);
+}
 
 

@@ -161,64 +161,66 @@ const Breeds = () => {
 
     return <>
         <Header />
-        <h1>Breeds catalogue</h1>
 
-        <section>
-            <h2>{breedToEdit ? "Edit Breed" : "Add Breed"}</h2>
+        <main className="main-container">
+            <h1>Breeds catalogue</h1>
 
-            <form onSubmit={handleSubmit}>
-                <label>Breed's name</label>
-                <input type="text" value={breedName} onChange={(e) => setBreedName(e.target.value)} required />
-                <label>Breed's description</label>
-                <textarea value={breedDesc} onChange={(e) => setBreedDesc(e.target.value)} required></textarea>
+            <section>
+                <h2>{breedToEdit ? "Edit Breed" : "Add Breed"}</h2>
 
-                <label className="upload-btn">
-                    Add photos
-                    <input type="file" accept="image/*" onChange={handleFileChange} hidden />
-                </label>
+                <form onSubmit={handleSubmit}>
+                    <label>Breed's name</label>
+                    <input type="text" value={breedName} onChange={(e) => setBreedName(e.target.value)} required />
+                    <label>Breed's description</label>
+                    <textarea value={breedDesc} onChange={(e) => setBreedDesc(e.target.value)} required></textarea>
 
-                <dialog ref={dialogRef}>
-                    {imageUrl && <img src={imageUrl} alt="Uploaded preview" />}
-                    <p>Photo added!</p>
-                    <button type="button" onClick={() => dialogRef.current?.close()}>Close</button>
-                </dialog>
+                    <label className="upload-btn">
+                        Add photos
+                        <input type="file" accept="image/*" onChange={handleFileChange} hidden />
+                    </label>
 
-                <fieldset>
-                    <div>
-                        <h3>Height</h3>
-                        <label>Min height</label>
-                        <input type="number" value={minHeight} onChange={(e) => setMinHeight(e.target.value)} />
-                        <label>Max height</label>
-                        <input type="number" value={maxHeight} onChange={(e) => setMaxHeight(e.target.value)} />
-                    </div>
-                    <div>
-                        <h3>Weight</h3>
-                        <label>Min weight</label>
-                        <input type="number" value={minWeight} onChange={(e) => setMinWeight(e.target.value)} />
-                        <label>Max weight</label>
-                        <input type="number" value={maxWeight} onChange={(e) => setMaxWeight(e.target.value)} />
-                    </div>
-                    <div>
-                        <h3>Life span</h3>
-                        <label>Min life span</label>
-                        <input type="number" value={minLife} onChange={(e) => setMinLife(e.target.value)} />
-                        <label>Max life span</label>
-                        <input type="number" value={maxLife} onChange={(e) => setMaxLife(e.target.value)} />
-                    </div>
-                    <div>
-                        <h3>Exercise</h3>
-                        <label>Minutes</label>
-                        <input type="number" value={exerciseMinutes} onChange={(e) => setExerciseMinutes(e.target.value)} />
-                    </div>
-                </fieldset>
+                    <dialog ref={dialogRef}>
+                        {imageUrl && <img src={imageUrl} alt="Uploaded preview" />}
+                        <p>Photo added!</p>
+                        <button type="button" onClick={() => dialogRef.current?.close()}>Close</button>
+                    </dialog>
 
-                <button>{breedToEdit ? "Edit" : "Add"}</button>
-            </form>
+                    <fieldset>
+                        <div>
+                            <h3>Height</h3>
+                            <label>Min height</label>
+                            <input type="number" value={minHeight} onChange={(e) => setMinHeight(e.target.value)} />
+                            <label>Max height</label>
+                            <input type="number" value={maxHeight} onChange={(e) => setMaxHeight(e.target.value)} />
+                        </div>
+                        <div>
+                            <h3>Weight</h3>
+                            <label>Min weight</label>
+                            <input type="number" value={minWeight} onChange={(e) => setMinWeight(e.target.value)} />
+                            <label>Max weight</label>
+                            <input type="number" value={maxWeight} onChange={(e) => setMaxWeight(e.target.value)} />
+                        </div>
+                        <div>
+                            <h3>Life span</h3>
+                            <label>Min life span</label>
+                            <input type="number" value={minLife} onChange={(e) => setMinLife(e.target.value)} />
+                            <label>Max life span</label>
+                            <input type="number" value={maxLife} onChange={(e) => setMaxLife(e.target.value)} />
+                        </div>
+                        <div>
+                            <h3>Exercise</h3>
+                            <label>Minutes</label>
+                            <input type="number" value={exerciseMinutes} onChange={(e) => setExerciseMinutes(e.target.value)} />
+                        </div>
+                    </fieldset>
 
-        </section>
-        <p>Browse our catalogue and learn about dog breeds.</p>
-        <p>Total Breeds: {filteredBreeds.length}</p>
+                    <button>{breedToEdit ? "Edit" : "Add"}</button>
+                </form>
 
+            </section>
+            <p>Browse our catalogue and learn about dog breeds.</p>
+            <p>Total Breeds: {filteredBreeds.length}</p>
+        </main>
 
         <ToTheTop />
 

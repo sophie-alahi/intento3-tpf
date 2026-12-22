@@ -4,33 +4,43 @@ import { ToTheTop } from "../components/ToTheTop"
 const Home = () => {
     return <>
         <Header />
-        <h1>Welcome to <span className="logo">Fetch!</span></h1>
-        <h2>Discover Your Next Best Friend: Explore 280+ Dog Breeds</h2>
-        <p>Browse our complete catalogue of dog breeds from around the world. Learn about their personalities, history, and traits—or add your own favorite breeds to the collection.</p>
+        <section className="hero-section">
+            <div className="hero-div">
+                <h1>Welcome to <span className="logo">Fetch!</span></h1>
+                <h2>Discover Your Next Best Friend: Explore 280+ Dog Breeds</h2>
+                <p>Browse our complete catalogue of dog breeds from around the world. Learn about their personalities, history, and traits—or add your own favorite breeds to the collection.</p>
 
-        <a href="/breeds">Explore Breeds</a>
-        <a href="/contact">Contact Us</a>
-
-        <section className="features">
-            <article className="features__card">
-                <h2>Comprehensive Breed Catalogue</h2>
-                <p>Search and browse hundreds of dog breeds with clear descriptions and photos to find the right companion for your lifestyle.</p>
-            </article>
-            <article className="features__card">
-                <h2>Customize Your Collection</h2>
-                <p>Missing a breed or want to update details? Add new breeds, upload your own photos, and edit entries directly in the catalogue.</p>
-            </article>
-            <article className="features__card">
-                <h2>Fast & Easy Search</h2>
-                <p>Filter breeds instantly by name across the entire directory without losing your place.</p>
-            </article>
+                <div className="hero-btns">
+                    <a className="btn-primary" href="/breeds">Explore Breeds</a>
+                    <a className="btn-secondary" href="/contact">Contact Us</a>
+                </div>
+            </div>
         </section>
 
-        <section className="CTA-banner">
-            <h2>Have a Breed Suggestion or Question?</h2>
-            <p>Let us know which dog breeds you want to see next or send us your feedback.</p>
-            <a href="/contact">Get in Touch</a>
-        </section>
+        <main className="main-container">
+
+
+            <section className="features">
+                <article className="features__card">
+                    <h2>Comprehensive Breed Catalogue</h2>
+                    <p>Search and browse hundreds of dog breeds with clear descriptions and photos to find the right companion for your lifestyle.</p>
+                </article>
+                <article className="features__card">
+                    <h2>Customize Your Collection</h2>
+                    <p>Missing a breed or want to update details? Add new breeds, upload your own photos, and edit entries directly in the catalogue.</p>
+                </article>
+                <article className="features__card">
+                    <h2>Fast & Easy Search</h2>
+                    <p>Filter breeds instantly by name across the entire directory without losing your place.</p>
+                </article>
+            </section>
+
+            <section className="CTA-banner">
+                <h2>Have a Breed Suggestion or Question?</h2>
+                <p>Let us know which dog breeds you want to see next or send us your feedback.</p>
+                <a href="/contact">Get in Touch</a>
+            </section>
+        </main>
 
         <ToTheTop />
 
