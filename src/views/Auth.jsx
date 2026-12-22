@@ -25,7 +25,7 @@ const Auth = () => {
 
     return <>
     <Header />
-        <main>
+        <main className="main-container">
             <h2>{user ? "My account" : "Log In"}</h2>
 
             {user ? (

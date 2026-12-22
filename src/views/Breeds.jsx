@@ -4,7 +4,6 @@ import { Header } from "../components/Header"
 import { ToTheTop } from "../components/ToTheTop"
 import { Footer } from "../components/Footer"
 import { useAuth } from "../context/AuthContext"
-import { Auth } from "./Auth"
 
 const Breeds = () => {
 

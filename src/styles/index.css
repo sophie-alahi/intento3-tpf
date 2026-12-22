@@ -79,7 +79,7 @@ a {
     justify-content: center;
 }
 
-.btn-primary, .btn-secondary, .btn-tertiary {
+.btn-primary, .btn-secondary, .btn-tertiary, .btn {
     padding: 1rem;
     text-decoration: none;
     border-radius: 2rem;
