@@ -3,6 +3,8 @@ import { useState, useEffect, useRef } from "react"
 import { Header } from "../components/Header"
 import { ToTheTop } from "../components/ToTheTop"
 import { Footer } from "../components/Footer"
+import { useAuth } from "../context/AuthContext"
+import { Auth } from "./Auth"
 
 const Breeds = () => {
 
@@ -30,6 +32,7 @@ const Breeds = () => {
     const [pageNumber, setPageNumber] = useState(1)
     const [lastPage, setLastPage] = useState(1)
 
+    const { user } = useAuth()
 
 
 
@@ -166,59 +169,61 @@ const Breeds = () => {
         <main className="main-container">
             <h1>Breeds catalogue</h1>
 
-            <section>
-                <h2>{breedToEdit ? "Edit Breed" : "Add Breed"}</h2>
+            {
+                user && <section>
+                    <h2>{breedToEdit ? "Edit Breed" : "Add Breed"}</h2>
 
-                <form onSubmit={handleSubmit}>
-                    <label>Breed's name</label>
-                    <input type="text" value={breedName} onChange={(e) => setBreedName(e.target.value)} required />
-                    <label>Breed's description</label>
-                    <textarea value={breedDesc} onChange={(e) => setBreedDesc(e.target.value)} required></textarea>
+                    <form onSubmit={handleSubmit}>
+                        <label>Breed's name</label>
+                        <input type="text" value={breedName} onChange={(e) => setBreedName(e.target.value)} required />
+                        <label>Breed's description</label>
+                        <textarea value={breedDesc} onChange={(e) => setBreedDesc(e.target.value)} required></textarea>
 
-                    <label className="upload-btn">
-                        Add photos
-                        <input type="file" accept="image/*" onChange={handleFileChange} hidden />
-                    </label>
+                        <label className="upload-btn">
+                            Add photos
+                            <input type="file" accept="image/*" onChange={handleFileChange} hidden />
+                        </label>
 
-                    <dialog ref={dialogRef}>
-                        {imageUrl && <img src={imageUrl} alt="Uploaded preview" />}
-                        <p>Photo added!</p>
-                        <button type="button" onClick={() => dialogRef.current?.close()}>Close</button>
-                    </dialog>
+                        <dialog ref={dialogRef}>
+                            {imageUrl && <img src={imageUrl} alt="Uploaded preview" />}
+                            <p>Photo added!</p>
+                            <button type="button" onClick={() => dialogRef.current?.close()}>Close</button>
+                        </dialog>
 
-                    <fieldset>
-                        <div>
-                            <h3>Height</h3>
-                            <label>Min height</label>
-                            <input type="number" value={minHeight} onChange={(e) => setMinHeight(e.target.value)} />
-                            <label>Max height</label>
-                            <input type="number" value={maxHeight} onChange={(e) => setMaxHeight(e.target.value)} />
-                        </div>
-                        <div>
-                            <h3>Weight</h3>
-                            <label>Min weight</label>
-                            <input type="number" value={minWeight} onChange={(e) => setMinWeight(e.target.value)} />
-                            <label>Max weight</label>
-                            <input type="number" value={maxWeight} onChange={(e) => setMaxWeight(e.target.value)} />
-                        </div>
-                        <div>
-                            <h3>Life span</h3>
-                            <label>Min life span</label>
-                            <input type="number" value={minLife} onChange={(e) => setMinLife(e.target.value)} />
-                            <label>Max life span</label>
-                            <input type="number" value={maxLife} onChange={(e) => setMaxLife(e.target.value)} />
-                        </div>
-                        <div>
-                            <h3>Exercise</h3>
-                            <label>Minutes</label>
-                            <input type="number" value={exerciseMinutes} onChange={(e) => setExerciseMinutes(e.target.value)} />
-                        </div>
-                    </fieldset>
+                        <fieldset>
+                            <div>
+                                <h3>Height</h3>
+                                <label>Min height</label>
+                                <input type="number" value={minHeight} onChange={(e) => setMinHeight(e.target.value)} />
+                                <label>Max height</label>
+                                <input type="number" value={maxHeight} onChange={(e) => setMaxHeight(e.target.value)} />
+                            </div>
+                            <div>
+                                <h3>Weight</h3>
+                                <label>Min weight</label>
+                                <input type="number" value={minWeight} onChange={(e) => setMinWeight(e.target.value)} />
+                                <label>Max weight</label>
+                                <input type="number" value={maxWeight} onChange={(e) => setMaxWeight(e.target.value)} />
+                            </div>
+                            <div>
+                                <h3>Life span</h3>
+                                <label>Min life span</label>
+                                <input type="number" value={minLife} onChange={(e) => setMinLife(e.target.value)} />
+                                <label>Max life span</label>
+                                <input type="number" value={maxLife} onChange={(e) => setMaxLife(e.target.value)} />
+                            </div>
+                            <div>
+                                <h3>Exercise</h3>
+                                <label>Minutes</label>
+                                <input type="number" value={exerciseMinutes} onChange={(e) => setExerciseMinutes(e.target.value)} />
+                            </div>
+                        </fieldset>
 
-                    <button>{breedToEdit ? "Edit" : "Add"}</button>
-                </form>
+                        <button>{breedToEdit ? "Edit" : "Add"}</button>
+                    </form>
 
-            </section>
+                </section>
+            }
             <p>Browse our catalogue and learn about dog breeds.</p>
             <p>Total Breeds: {filteredBreeds.length}</p>
         </main>
