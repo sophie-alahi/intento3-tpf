@@ -12,7 +12,7 @@ Fetch! (`sophie-salcedo-tpf`) is a dog breed catalogue application designed for 
 ## Core Features  
   
 - **Dog Breed Catalogue**: Fetches, displays, and filters paginated dog breed entries with random image assignment (`src/views/Breeds.jsx`).  
-- **Authentication System**: Global session management via `AuthProvider` supporting persistent user state through `localStorage` (`appUser`) (`src/context/AuthContext.jsx`).  
+- **Authentication System**: Global session management via `AuthProvider` supporting persistent user state through `localStorage` (`appUser`) (`src/context/AuthContext.jsx`). Username: `admin`. Password: `1234`
 - **Protected Actions**: Authentication-gated add, edit, and delete mutations for catalogue items.  
 - **Client-Side Routing**: Seamless navigation across views using `BrowserRouter` and `Routes` (`src/router/RouterApp.jsx`).  
   
