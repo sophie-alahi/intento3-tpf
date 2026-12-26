@@ -12,10 +12,10 @@ const Home = () => {
                 <h1>Welcome to <span className="logo">Fetch!</span></h1>
                 <h2>Discover Your Next Best Friend: Explore 280+ Dog Breeds</h2>
                 <p>Browse our complete catalogue of dog breeds from around the world. Learn about their personalities, history, and traits—or add your own favorite breeds to the collection.</p>
-
+                        
                 <div className="hero-btns">
-                    <a className="btn btn-primary" href="/breeds">Explore Breeds</a>
-                    <a className="btn btn-secondary" href="/contact">Contact Us</a>
+                    <a className="btn btn-primary " href="/breeds">Explore Breeds</a>
+                    <a className="btn btn-secondary"  href="/contact">Contact Us</a>
                 </div>
             </div>
         </section>

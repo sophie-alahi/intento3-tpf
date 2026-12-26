@@ -194,29 +194,42 @@ const Breeds = () => {
                         <fieldset className="caract-form">
                             <div>
                                 <h3>Height</h3>
-                                <label>Min height</label>
-                                <input type="number" value={minHeight} onChange={(e) => setMinHeight(e.target.value)} />
-                                <label>Max height</label>
-                                <input type="number" value={maxHeight} onChange={(e) => setMaxHeight(e.target.value)} />
+                                <div>
+                                    <label>Min height</label>
+                                    <input type="number" value={minHeight} onChange={(e) => setMinHeight(e.target.value)} /></div>
+                                <div>
+                                    <label>Max height</label>
+                                    <input type="number" value={maxHeight} onChange={(e) => setMaxHeight(e.target.value)} />
+                                </div>
                             </div>
                             <div>
                                 <h3>Weight</h3>
-                                <label>Min weight</label>
-                                <input type="number" value={minWeight} onChange={(e) => setMinWeight(e.target.value)} />
-                                <label>Max weight</label>
-                                <input type="number" value={maxWeight} onChange={(e) => setMaxWeight(e.target.value)} />
+                                <div>
+                                    <label>Min weight</label>
+                                    <input type="number" value={minWeight} onChange={(e) => setMinWeight(e.target.value)} />
+                                </div>
+                                <div>
+                                    <label>Max weight</label>
+                                    <input type="number" value={maxWeight} onChange={(e) => setMaxWeight(e.target.value)} />
+                                </div>
                             </div>
                             <div>
                                 <h3>Life span</h3>
-                                <label>Min life span</label>
-                                <input type="number" value={minLife} onChange={(e) => setMinLife(e.target.value)} />
-                                <label>Max life span</label>
-                                <input type="number" value={maxLife} onChange={(e) => setMaxLife(e.target.value)} />
+                                <div>
+                                    <label>Min life span</label>
+                                    <input type="number" value={minLife} onChange={(e) => setMinLife(e.target.value)} />
+                                </div>
+                                <div>
+                                    <label>Max life span</label>
+                                    <input type="number" value={maxLife} onChange={(e) => setMaxLife(e.target.value)} />
+                                </div>
                             </div>
                             <div>
                                 <h3>Exercise</h3>
-                                <label>Minutes</label>
-                                <input type="number" value={exerciseMinutes} onChange={(e) => setExerciseMinutes(e.target.value)} />
+                                <div>
+                                    <label>Minutes</label>
+                                    <input type="number" value={exerciseMinutes} onChange={(e) => setExerciseMinutes(e.target.value)} />
+                                </div>
                             </div>
                         </fieldset>
 

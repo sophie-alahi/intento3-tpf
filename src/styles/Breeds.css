@@ -33,7 +33,7 @@ fieldset {
 }
 
 .main-form {
-    grid-area: "main-form";
+    grid-area: main-form;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -41,7 +41,7 @@ fieldset {
 }
 
 form input {
-    height: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
 }
 
 form textarea {
@@ -68,7 +68,7 @@ form textarea {
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
-    grid-area: "fieldset-caract";
+    grid-area: fieldset-caract;
     width: fit-content;
 }
 
@@ -101,15 +101,11 @@ form textarea {
 }
 
 .breed-card {
-    /* display: grid;
-    grid-template: "name-desc figure" auto
-                   "caract-cards figure" auto
-                   "buttons buttons" auto
-                   / 2fr 1fr; */
     display: grid;
-    grid-template: "name-desc" auto
-        "figure  caract-cards" auto
-        "buttons" auto
+    grid-template: "name-desc name-desc" auto
+        "figure figure" auto
+        "caract-cards caract-cards" auto
+        "buttons buttons" auto
         / 2fr 1fr;
     gap: var(--space-sm);
     padding: var(--space-sm);
@@ -125,7 +121,7 @@ form textarea {
 }
 
 .breed-name-n-description {
-    grid-area: "name-desc";
+    grid-area: name-desc;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -134,7 +130,7 @@ form textarea {
 }
 
 .breed-caract-cards {
-    grid-area: "caract-cards";
+    grid-area: caract-cards;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -146,7 +142,7 @@ form textarea {
 }
 
 figure {
-    grid-area: "figure";
+    grid-area: figure;
     width: fit-content;
     justify-self: center;
 }
@@ -157,10 +153,11 @@ figure img {
 }
 
 .edit-and-delete-btns {
-    grid-area: "buttons";
+    grid-area: buttons;
     display: flex;
     gap: var(--space-sm);
     justify-content: center;
+    align-items: center;
 }
 
 .search {
@@ -186,4 +183,31 @@ figure img {
     font-weight: 600;
     color: var(--purple-dark);
     text-align: center;
+}
+
+/* ******* */
+
+@media screen and (max-width: 1000px) {
+    form {
+        grid-template: "main-form" auto
+            "fieldset-caract" auto
+            "edit-or-add" auto
+            / 1fr;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .breed-card {
+        width: 100%;
+        margin: 0 var(--space-lg);
+    }
+}
+
+@media screen and (max-width: 550px) {
+    
+    .caract-form > div {
+        display: flex;
+        flex-direction: column;
+    }
 }

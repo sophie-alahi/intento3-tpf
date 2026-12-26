@@ -77,3 +77,52 @@ header a:hover {
 .logo-text {
     font-size: 24px;
 }
+
+.hamburger-btn {
+    display: none;
+    background: transparent;
+    border: 2px solid var(--white);
+    border-radius: var(--radius-md);
+    color: var(--white);
+    font-size: var(--text-xl);
+    padding: var(--space-xs) var(--space-sm);
+    cursor: pointer;
+}
+
+.nav-links {
+    align-items: center;
+}
+
+/* ******* */
+
+@media screen and (max-width: 768px) {
+    .hamburger-btn {
+        display: block;
+        border: none;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-md);
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        background-color: var(--purple-medium);
+        padding: var(--space-lg);
+        box-shadow: var(--shadow-lg);
+        z-index: 100;
+        
+    }
+
+    .nav-links.open {
+        display: flex;
+        align-items: start;
+        width: 50%;
+        height: 100vh;
+        top: 53px;
+        justify-content: start;
+    }
+}

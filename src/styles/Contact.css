@@ -20,17 +20,18 @@
 }
 
 .contact-form-topic {
-    flex-direction: row!important;
-    justify-content: start!important;
+    flex-direction: row !important;
+    justify-content: start !important;
     gap: var(--space-sm);
 }
 
-.contact-form-topic label, .contact-form-topic input {
+.contact-form-topic label,
+.contact-form-topic input {
     width: fit-content;
 }
 
 .submit-reset-contact-btns {
-    flex-direction: row!important;
+    flex-direction: row !important;
     grid-area: buttons;
     justify-content: center;
     width: fit-content;
@@ -43,4 +44,24 @@
 
 .submit-reset-contact-btns button {
     width: fit-content;
+}
+
+/* ******** */
+
+@media screen and (max-width: 500px) {
+
+
+    .main-container {
+        justify-content: center;
+                text-align: center;
+
+    }
+    .contact-form {
+        grid-template: "name" auto
+            "email" auto
+            "topic " auto
+            "message " auto
+            "buttons" auto
+            / 1fr;
+    }
 }

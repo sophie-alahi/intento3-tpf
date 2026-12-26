@@ -2,8 +2,7 @@ footer {
     background-color: var(--purple-dark);
     display: grid;
     grid-template:
-        "brand-column quick-links-column data-n-resources-column" minmax(220px, auto) 
-        "bottom-bar   bottom-bar         bottom-bar" 38px
+        "brand-column quick-links-column data-n-resources-column" minmax(220px, auto) "bottom-bar   bottom-bar         bottom-bar" 38px
         / 2fr 1fr 1fr;
     gap: 1.5rem;
     padding-top: 2rem;
@@ -50,6 +49,7 @@ footer .full-logo {
     margin-bottom: 3rem;
     text-decoration: none;
 }
+
 footer .full-logo:hover {
     transform: scale(2.5);
     transition: all ease .2s;
@@ -72,7 +72,8 @@ footer .full-logo:hover {
     padding-left: 1rem;
     text-underline-offset: 3px;
     display: flex;
-    flex-direction: column;;
+    flex-direction: column;
+    ;
     gap: .5rem;
     list-style-position: outside;
 }
@@ -81,7 +82,7 @@ footer .full-logo:hover {
     background-image: url("../assets/fetch-liststyle-paw.png");
     background-repeat: no-repeat;
     background-position: left center;
-    background-size:auto;
+    background-size: auto;
     padding-left: 24px;
     display: flex;
     align-items: center;
@@ -107,4 +108,48 @@ footer .full-logo:hover {
     align-items: center;
     justify-content: center;
     gap: 1rem;
+}
+
+/* ******** */
+
+@media screen and (max-width: 1530px) {
+    footer {
+        grid-template:
+                        "brand-column brand-column" auto
+                        "quick-links-column data-n-resources-column" auto
+                        "bottom-bar bottom-bar"
+                        / 1fr 1fr; 
+        justify-content: center;
+    }
+
+    .quick-links-column {
+        justify-self: end;
+    }
+}
+
+@media screen and (max-width: 765px) {
+    footer {
+        grid-template:
+                        "brand-column" auto
+                        "quick-links-column " auto
+                        "data-n-resources-column" auto
+                        "bottom-bar"
+                        / 1fr; 
+    }
+    .quick-links-column {
+        justify-self: center;
+        text-align: center;
+    }
+    .data-n-resources-column {
+        justify-self: center;
+        text-align: center;
+    }
+    .footer-cta {
+        justify-content: center;
+    }
+    .bottom-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
 }
