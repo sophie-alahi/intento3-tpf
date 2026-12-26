@@ -22,7 +22,7 @@ const Footer = () => {
             <h2>Resources</h2>
             <p>Breed data and photos powered by the Dog API.</p>
             <div className="footer-cta">
-                <a className="btn-tertiary" href="/contact">Sugest a breed</a>
+                <a className="btn btn-tertiary" href="/contact">Sugest a breed</a>
             </div>
         </section>
         <section className="bottom-bar">

@@ -7,38 +7,106 @@
 }
 
 :root {
-
+    /* --- Colors --- */
     --purple-medium: #4E2161;
     --purple-dark: #381746;
-
     --teal-medium: #224b34;
     --teal-dark: #163323;
     --teal-light: #9BBFAB;
-
     --brown-medium: #774E26;
     --brown-dark: #201509;
-
     --beige-light: #EBF0C2;
+    --delete: #612121;
     --white: #ececec;
 
+    /* --- Spacing (Padding, Margin, Gap) --- */
+    --space-xs: 0.25rem;
+    /* 4px */
+    --space-sm: 0.5rem;
+    /* 8px */
+    --space-md: 1rem;
+    /* 16px */
+    --space-lg: 1.5rem;
+    /* 24px */
+    --space-xl: 2rem;
+    /* 32px */
+    --space-2xl: 3rem;
+    /* 48px */
+
+    /* --- Border Radius --- */
+    --radius-sm: 4px;
+    /* Inputs, small stat badges */
+    --radius-md: 8px;
+    /* Buttons, breed cards, images */
+    --radius-lg: 16px;
+    /* Forms, <dialog> modals, hero banners */
+    --radius-full: 9999px;
+    /* Pill buttons or round badges */
+
+    /* --- Container Widths --- */
+    --container-sm: 640px;
+    /* Narrow forms (Contact, Sign In) */
+    --container-md: 960px;
+    /* Reading content (About Us) */
+    --container-lg: 1200px;
+    /* Main page layout, navbar, breed grid */
+
+    /* --- Font Sizes --- */
+    --text-sm: 0.875rem;
+    /* 14px - Captions, footer copyright, badges */
+    --text-base: 1rem;
+    /* 16px - Body text, inputs, buttons */
+    --text-lg: 1.25rem;
+    /* 20px - Card subheadings (<h3>), lead text */
+    --text-xl: 1.5rem;
+    /* 24px - Section & breed card titles (<h2>) */
+    --text-2xl: 2.25rem;
+    /* 36px - Main page titles (<h1>) */
+
+    /* --- Box Shadows (Tinted with --brown-dark) --- */
+    --shadow-sm: 0 2px 4px rgba(32, 21, 9, 0.08);
+    /* Subtle lift for stat badges & inputs */
+    --shadow-md: 0 4px 12px rgba(32, 21, 9, 0.12);
+    /* Breed cards & forms */
+    --shadow-lg: 0 10px 25px rgba(32, 21, 9, 0.2);
+    /* Popups (<dialog>), hover states */
 }
+
+/**** GLOBAL ****/
 
 body {
     font-family: "Montserrat", sans-serif;
     font-weight: 500;
     font-style: normal;
+    font-size: var(--text-base);
     background-color: var(--white);
-    display: flex;
-    flex-direction: column ;
-
-    
-}
-
-.main-container {
-    margin: 0 64px;
     display: flex;
     flex-direction: column;
 }
+
+.main-container {
+    /* margin: 0 64px; */
+    display: flex;
+    flex-direction: column;
+
+    max-width: var(--container-lg);
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+}
+
+.breeds-banner,
+.aboutus-banner,
+.contact-banner,
+.auth-banner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle farthest-corner at center center, #fff 0%, rgba(255, 255, 255, 0) 80%), url("https://t4.ftcdn.net/jpg/01/91/60/19/360_F_191601919_MWTmmwLxetfWEyeWrAH7EYq6eXQhQP3c.jpg");
+    width: 100vw;
+    height: 160px;
+    mix-blend-mode: multiply;
+}
+
 h1,
 h2,
 h3 {
@@ -49,18 +117,26 @@ h3 {
 
 h1 {
     color: var(--purple-medium);
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-lg) 0;
 }
 
 h2 {
     color: var(--teal-dark);
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-md) 0;
+
 }
 
 h3 {
-    color: var(--teal-medium)
+    color: var(--teal-medium);
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-sm) 0;
 }
 
 p {
     color: var(--brown-dark);
+    margin: var(--space-sm) 0;
 }
 
 .logo {
@@ -71,6 +147,10 @@ a {
     font-weight: 600;
 }
 
+section {
+    padding: var(--space-md) 0;
+}
+
 .hero-btns {
     margin-top: 1rem;
     display: flex;
@@ -78,39 +158,70 @@ a {
     justify-content: center;
 }
 
-.btn-primary, .btn-secondary, .btn-tertiary, .btn {
-    padding: 1rem;
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    font-size: var(--text-base);
+    font-weight: 600;
+    border-radius: var(--radius-full);
     text-decoration: none;
-    border-radius: 2rem;
-    transition: all ease .2s;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+    margin: var(--space-sm) 0;
+}
+
+.btn:disabled {
+    opacity: .75;
 }
 
 .btn-primary {
     background-color: var(--purple-dark);
     color: var(--white);
-    border: 4px var(--purple-dark) solid;
+    border: 3px var(--purple-dark) solid;
 }
+
 .btn-primary:hover {
     background-color: var(--white);
     color: var(--purple-dark);
 }
+
 .btn-secondary {
     background-color: var(--white);
     color: var(--teal-medium);
-    border: 4px var(--teal-medium) solid;
+    border: 3px var(--teal-medium) solid;
 }
+
 .btn-secondary:hover {
     background-color: var(--teal-medium);
     color: var(--white);
 }
+
 .btn-tertiary {
-    background-color: var(--purple-dark);
+    background-color: transparent;
     color: var(--white);
-    border: 4px var(--white) solid;
+    border: 3px var(--white) solid;
 }
+
 .btn-tertiary:hover {
     background-color: var(--white);
     color: var(--purple-dark);
 }
 
+.btn-delete {
+    background-color: var(--delete);
+    color: var(--white);
+    border: 3px solid var(--delete);
+}
 
+.btn-delete:hover {
+    color: var(--delete);
+    background-color: var(--white);
+}
+
+textarea, input {
+    background-color: var(--white);
+}

@@ -68,7 +68,7 @@ const Breeds = () => {
         fetchBreeds()
     }, [pageNumber])
 
-    if (loading) return <p>Loading...</p>
+    if (loading) return <p className="loading-state">Loading...</p>
     if (error) return <p>Error: {error}</p>
 
     /////////
@@ -166,7 +166,7 @@ const Breeds = () => {
         <Header />
 
         <main className="main-container">
-            <h1>Breeds catalogue</h1>
+            <div className="breeds-banner"><h1 className="breeds-h1">Breeds catalogue</h1></div>
 
             {
                 user && <section className="edit-or-add-breed">
@@ -179,7 +179,7 @@ const Breeds = () => {
                             <label>Breed's description</label>
                             <textarea value={breedDesc} onChange={(e) => setBreedDesc(e.target.value)} required></textarea>
 
-                            <label className="upload-btn btn-primary">
+                            <label className="btn upload-btn btn-primary">
                                 Add photos
                                 <input type="file" accept="image/*" onChange={handleFileChange} hidden />
                             </label>
@@ -220,7 +220,7 @@ const Breeds = () => {
                             </div>
                         </fieldset>
 
-                        <button className="btn-primary edit-or-add-btn">{breedToEdit ? "Edit breed" : "Add breed"}</button>
+                        <button className="btn btn-primary edit-or-add-btn">{breedToEdit ? "Edit breed" : "Add breed"}</button>
                     </form>
 
                 </section>
@@ -231,12 +231,22 @@ const Breeds = () => {
 
         <ToTheTop />
 
+        <section className="search">
+            <input
+                type="text"
+                placeholder={`Search breeds on page ${pageNumber}`}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+            />
+
+            <p>{filteredBreeds.length === 1 ? `${filteredBreeds.length} breed found` : search && `${filteredBreeds.length} breeds found`}</p>
+        </section>
 
 
 
         <section className="page-change-btns">
             <button
-                className="btn-secondary"
+                className="btn btn-secondary"
                 onClick={() => setPageNumber((p) => Math.max(1, p - 1))}
                 disabled={pageNumber === 1}
             >
@@ -249,7 +259,7 @@ const Breeds = () => {
 
 
             <button
-                className="btn-secondary"
+                className="btn btn-secondary"
                 onClick={changePageNumberUp}
                 disabled={pageNumber >= lastPage}
             >
@@ -259,19 +269,10 @@ const Breeds = () => {
 
         </section>
 
-        <section className="search">
-            <input
-                type="text"
-                placeholder={`Search breeds on page ${pageNumber}`}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-            />
 
-            <p>{filteredBreeds.length === 1 ? `${filteredBreeds.length} breed found` : search && `${filteredBreeds.length} breeds found`}</p>
-        </section>
         <section className="breed-cards">
             {
-                filteredBreeds.map((breed) => <article className="breed-card" key={breed.id}>
+                filteredBreeds.map((breed) => <article className="card breed-card" key={breed.id}>
                     <div className="breed-name-n-description">
                         <h2>{breed.attributes.name}</h2>
                         <h3>Description</h3>
@@ -302,10 +303,11 @@ const Breeds = () => {
                     </div>
 
 
-                    <div className="edit-and-delete-btns">
-                        <button className="btn btn-primary" onClick={() => handleEdit(breed)}>Edit</button>
-                        <button className="btn btn-delete" onClick={() => handleDelete(breed.id)}>Delete</button>
-                    </div>
+                    {user &&
+                        <div className="edit-and-delete-btns">
+                            <button className="btn btn-primary" onClick={() => handleEdit(breed)}>Edit</button>
+                            <button className="btn btn-delete" onClick={() => handleDelete(breed.id)}>Delete</button>
+                        </div>}
 
 
                 </article>)
@@ -313,7 +315,7 @@ const Breeds = () => {
         </section>
         <section className="page-change-btns">
             <button
-                className="btn-secondary"
+                className="btn btn-secondary"
                 onClick={() => setPageNumber((p) => Math.max(1, p - 1))}
                 disabled={pageNumber === 1}
             >
@@ -326,7 +328,7 @@ const Breeds = () => {
 
 
             <button
-                className="btn-secondary"
+                className="btn btn-secondary"
                 onClick={changePageNumberUp}
                 disabled={pageNumber >= lastPage}
             >

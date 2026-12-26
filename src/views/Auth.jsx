@@ -27,7 +27,7 @@ const Auth = () => {
     return <>
     <Header />
         <main className="main-container">
-            <h2>{user ? "My account" : "Log In"}</h2>
+            <div className="contact-banner"><h1 className="auth-h1">{user ? "My account" : "Log In"}</h1></div>
 
             {user ? (
                 <section>
@@ -38,7 +38,7 @@ const Auth = () => {
                     </button>
                 </section>
             ) : (
-                <form onSubmit={handleSubmit}>
+                <form className="auth-form" onSubmit={handleSubmit}>
                     <div>
                         <label htmlFor="username">Username</label>
                         <input
@@ -60,7 +60,7 @@ const Auth = () => {
                         />
                     </div>
                 {error && <p>{error}</p>}
-                    <button className="btn-primary" type="submit">Log In</button>
+                    <button className="btn btn-primary" type="submit">Log In</button>
 
                 </form>
             )}

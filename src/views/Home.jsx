@@ -46,7 +46,7 @@ const Home = () => {
             <section className="cta-banner">
                 <h2>Have a Breed Suggestion or Question?</h2>
                 <p>Let us know which dog breeds you want to see next or send us your feedback.</p>
-                <a className="btn-primary" href="/contact">Get in Touch</a>
+                <a className="btn btn-primary" href="/contact">Get in Touch</a>
             </section>
         </main>
 

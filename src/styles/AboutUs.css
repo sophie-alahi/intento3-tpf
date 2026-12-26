@@ -1,0 +1,26 @@
+.about-us-main {
+    margin: var(--space-lg) auto;
+}
+
+.about-us-main ul {
+    background-color: var(--purple-medium);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 20px;
+}
+
+.about-us-main ul li {
+    background-image: url("../assets/fetch-liststyle-paw.png");
+    background-repeat: no-repeat;
+    background-position: left top;
+    background-size: auto;
+    padding-left: 24px;
+    list-style: none;
+}
+
+.about-us-cta {
+    padding: var(--space-lg) 0;
+}
